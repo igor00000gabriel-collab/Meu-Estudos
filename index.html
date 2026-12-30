@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Plataforma gratuita de preparação para concursos públicos no Distrito Federal.">
+  <title>Meu Estudos | Plataforma de preparação</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home">
+        <span class="brand-mark">ME</span>
+        <span><strong>Meu Estudos</strong><small>Preparação para concursos</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Início</button>
+        <button class="nav-link" data-view="courses"><span>▤</span> Meus cursos</button>
+        <button class="nav-link" data-view="questions"><span>✓</span> Questões</button>
+        <button class="nav-link" data-view="progress"><span>◷</span> Meu desempenho</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>Plano gratuito</strong><small>Seu espaço de estudos</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PROJETO APROVAÇÃO DF 2027</p>
+          <h1 id="page-title">Bom estudo começa com constância.</h1>
+        </div>
+        <div class="top-actions">
+          <span class="date-chip" id="today-label"></span>
+          <button class="avatar" aria-label="Perfil">IG</button>
+        </div>
+      </header>
+
+      <section id="view-home" class="view active">
+        <div class="welcome-card">
+          <div>
+            <span class="pill light-pill">SUA PLATAFORMA DE APRENDIZAGEM</span>
+            <h2>Um passo por dia.<br><em>Uma aprovação de cada vez.</em></h2>
+            <p>Aprenda a teoria, pratique com questões e acompanhe sua evolução sem pagar cursinho.</p>
+            <button class="button button-light" data-view="courses">Explorar meus cursos <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-circle"></div><div class="art-book">▤</div><div class="art-star">✦</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">VISÃO GERAL</p><h2>Minha preparação</h2></div>
+          <span class="muted">Os dados são salvos neste dispositivo</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">◷</span><span class="stat-label">Aulas concluídas</span><strong id="stat-lessons">0</strong><small>Continue no seu ritmo</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Questões respondidas</span><strong id="stat-questions">0</strong><small>Prática gera confiança</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◎</span><span class="stat-label">Aproveitamento</span><strong id="stat-rate">—</strong><small>Com base nas respostas</small></article>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">RETOMAR APRENDIZADO</p><h3>Continue de onde parou</h3></div><button class="text-button" data-view="courses">Ver cursos →</button></div>
+            <button class="continue-card" data-open-lesson="portugues-01">
+              <span class="course-icon">Aa</span><span class="continue-info"><strong>Português</strong><small>Aula 01 · Interpretação de textos</small><span class="mini-progress"><i id="home-progress"></i></span></span><span class="arrow">→</span>
+            </button>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">SEU FOCO</p><h3>Concursos acompanhados</h3></div></div>
+            <div class="exam-list">
+              <div><span class="exam-symbol metro">M</span><span><strong>Metrô-DF</strong><small>Trilha em preparação</small></span><span class="tag">Prioridade</span></div>
+              <div><span class="exam-symbol ibram">I</span><span><strong>IBRAM-DF</strong><small>Trilha em preparação</small></span><span class="tag">Prioridade</span></div>
+              <div><span class="exam-symbol tj">T</span><span><strong>TJDFT</strong><small>Acompanhar oportunidades</small></span><span class="tag neutral">Monitorar</span></div>
+            </div>
+            <p class="fine-print">Conteúdos específicos e requisitos serão ajustados quando os editais/cargos forem confirmados.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-courses" class="view">
+        <div class="page-intro"><p class="eyebrow">SUA SALA DE AULA</p><h2>Cursos e disciplinas</h2><p>Comece pela base e avance para conteúdos intermediários e específicos.</p></div>
+        <div class="filter-row"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="base">Base comum</button><button class="filter" data-filter="especifico">Trilhas de concurso</button></div>
+        <div id="course-grid" class="course-grid"></div>
+      </section>
+
+      <section id="view-lesson" class="view">
+        <button class="back-button" data-view="courses">← Voltar aos cursos</button>
+        <div id="lesson-content"></div>
+      </section>
+
+      <section id="view-questions" class="view">
+        <div class="page-intro"><p class="eyebrow">PRÁTICA</p><h2>Treino de questões</h2><p>Teste o que aprendeu. As respostas ficam registradas no seu desempenho.</p></div>
+        <div class="quiz-card" id="quiz-area"></div>
+      </section>
+
+      <section id="view-progress" class="view">
+        <div class="page-intro"><p class="eyebrow">ACOMPANHAMENTO</p><h2>Meu desempenho</h2><p>Veja sua evolução e identifique o que precisa revisar.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Aulas concluídas</span><strong id="progress-lessons">0</strong></article>
+          <article class="stat-card"><span class="stat-label">Questões respondidas</span><strong id="progress-questions">0</strong></article>
+          <article class="stat-card"><span class="stat-label">Taxa de acerto</span><strong id="progress-rate">—</strong></article>
+        </div>
+        <div class="panel progress-panel"><h3>Seu histórico</h3><div id="history-list" class="history-list"><p class="muted">Ainda não há atividades registradas. Faça uma aula ou responda uma questão para começar.</p></div></div>
+      </section>
+
+      <footer class="footer">Meu Estudos · Projeto Aprovação DF 2027 <span>Feito para aprender com constância.</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navegação mobile">
+    <button class="active" data-view="home"><span>⌂</span>Início</button>
+    <button data-view="courses"><span>▤</span>Cursos</button>
+    <button data-view="questions"><span>✓</span>Questões</button>
+    <button data-view="progress"><span>◷</span>Desempenho</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
