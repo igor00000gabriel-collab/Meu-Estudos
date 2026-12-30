@@ -30,3 +30,5 @@ Plataforma gratuita, responsiva e mobile-first para preparação para concursos 
 3. Expandir banco de questões e simulados.
 4. Adicionar revisões programadas.
 5. Implementar sincronização e autenticação com serviço gratuito adequado.
+
+Atualização da plataforma Meu Estudos.
